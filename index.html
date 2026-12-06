@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="navy" data-card-style="index">
+<html lang="en" data-theme="navy">
   <head>
     <!-- Document metadata and responsive viewport configuration -->
     <meta charset="UTF-8" />
@@ -35,7 +35,7 @@
 
         <nav class="navbar-links" aria-label="Primary navigation">
           <a href="#study-stage" class="nav-link">Study Deck</a>
-          <a href="#style-studio" class="nav-link">Card Designs</a>
+          <a href="#style-studio" class="nav-link">Theme</a>
           <a href="#generate-section" class="nav-link">Generate More</a>
           <a href="#add-card-section" class="nav-link">Add Card</a>
         </nav>
@@ -334,107 +334,54 @@
           </div>
         </section>
 
-        <!-- Card Designs & Colour Theme Studio -->
-        <section class="studio-section" id="style-studio" aria-label="Flashcard designs and colour theme">
-          <div class="studio-grid">
-            <!-- Physical card style picker -->
-            <div class="studio-block">
-              <h2 class="studio-heading">Card Design</h2>
-              <div class="style-options" role="group" aria-label="Choose flashcard visual design">
-                <button
-                  type="button"
-                  class="style-option is-active"
-                  data-card-style="index"
-                  aria-pressed="true"
-                  aria-label="Classic Ruled Index Card design"
-                >
-                  <span class="mini-card mini-card--index" aria-hidden="true"></span>
-                  <span>Ruled Index</span>
-                </button>
+        <!-- Site Colour Theme Picker -->
+        <section class="studio-section" id="style-studio" aria-label="Site colour theme">
+          <div class="studio-block">
+            <h2 class="studio-heading">Site Colour Theme</h2>
+            <div class="theme-swatches" role="group" aria-label="Choose site colour palette">
+              <button
+                type="button"
+                class="theme-swatch is-active"
+                data-theme="navy"
+                aria-pressed="true"
+                aria-label="Oxford Navy theme"
+              >
+                <span class="swatch-circle swatch--navy" aria-hidden="true"></span>
+                <span>Oxford Navy</span>
+              </button>
 
-                <button
-                  type="button"
-                  class="style-option"
-                  data-card-style="pastel"
-                  aria-pressed="false"
-                  aria-label="Warm Pastel Note Card design"
-                >
-                  <span class="mini-card mini-card--pastel" aria-hidden="true"></span>
-                  <span>Study Note</span>
-                </button>
+              <button
+                type="button"
+                class="theme-swatch"
+                data-theme="forest"
+                aria-pressed="false"
+                aria-label="Botanical Pine theme"
+              >
+                <span class="swatch-circle swatch--forest" aria-hidden="true"></span>
+                <span>Botanical Pine</span>
+              </button>
 
-                <button
-                  type="button"
-                  class="style-option"
-                  data-card-style="blueprint"
-                  aria-pressed="false"
-                  aria-label="Architectural Blueprint Grid design"
-                >
-                  <span class="mini-card mini-card--blueprint" aria-hidden="true"></span>
-                  <span>Blueprint</span>
-                </button>
+              <button
+                type="button"
+                class="theme-swatch"
+                data-theme="terracotta"
+                aria-pressed="false"
+                aria-label="Studio Terracotta theme"
+              >
+                <span class="swatch-circle swatch--terracotta" aria-hidden="true"></span>
+                <span>Terracotta</span>
+              </button>
 
-                <button
-                  type="button"
-                  class="style-option"
-                  data-card-style="midnight"
-                  aria-pressed="false"
-                  aria-label="Midnight Ink Dark Card design"
-                >
-                  <span class="mini-card mini-card--midnight" aria-hidden="true"></span>
-                  <span>Midnight</span>
-                </button>
-              </div>
-            </div>
-
-            <!-- Top navigation & accent colour theme picker -->
-            <div class="studio-block">
-              <h2 class="studio-heading">Site Colour Theme</h2>
-              <div class="theme-swatches" role="group" aria-label="Choose site colour palette">
-                <button
-                  type="button"
-                  class="theme-swatch is-active"
-                  data-theme="navy"
-                  aria-pressed="true"
-                  aria-label="Oxford Navy theme"
-                >
-                  <span class="swatch-circle swatch--navy" aria-hidden="true"></span>
-                  <span>Oxford Navy</span>
-                </button>
-
-                <button
-                  type="button"
-                  class="theme-swatch"
-                  data-theme="forest"
-                  aria-pressed="false"
-                  aria-label="Botanical Pine theme"
-                >
-                  <span class="swatch-circle swatch--forest" aria-hidden="true"></span>
-                  <span>Botanical Pine</span>
-                </button>
-
-                <button
-                  type="button"
-                  class="theme-swatch"
-                  data-theme="terracotta"
-                  aria-pressed="false"
-                  aria-label="Studio Terracotta theme"
-                >
-                  <span class="swatch-circle swatch--terracotta" aria-hidden="true"></span>
-                  <span>Terracotta</span>
-                </button>
-
-                <button
-                  type="button"
-                  class="theme-swatch"
-                  data-theme="charcoal"
-                  aria-pressed="false"
-                  aria-label="Classic Charcoal theme"
-                >
-                  <span class="swatch-circle swatch--charcoal" aria-hidden="true"></span>
-                  <span>Charcoal</span>
-                </button>
-              </div>
+              <button
+                type="button"
+                class="theme-swatch"
+                data-theme="charcoal"
+                aria-pressed="false"
+                aria-label="Classic Charcoal theme"
+              >
+                <span class="swatch-circle swatch--charcoal" aria-hidden="true"></span>
+                <span>Charcoal</span>
+              </button>
             </div>
           </div>
         </section>

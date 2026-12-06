@@ -19,141 +19,129 @@
       id: 'starter-1',
       topic: 'Semantic HTML',
       question:
-        'Why should you use semantic HTML elements like <header>, <nav>, <main>, <article>, and <footer> instead of generic <div> tags?',
+        'Why use tags like <header>, <nav>, <main>, and <footer> instead of just <div>?',
       answer:
-        'Semantic elements describe the meaning and role of content in the document. They improve screen-reader navigation, search engine understanding, and code readability without needing extra class names just to explain structure.',
+        'They tell the browser and screen readers what each part of the page does. They also make your HTML much easier to read.',
       status: 'learning',
     },
     {
       id: 'starter-2',
       topic: 'CSS Box Model',
       question:
-        'What are the four layers of the CSS box model from inside to outside, and what does `box-sizing: border-box` change?',
+        'What are the four parts of the CSS box model, and what does `box-sizing: border-box` do?',
       answer:
-        'From inside out: content, padding, border, and margin. By default, width and height apply only to the content box; `box-sizing: border-box` includes padding and border inside the declared width and height, making layouts much more predictable.',
+        'From inside to outside: content, padding, border, and margin. Using `box-sizing: border-box` keeps padding and borders inside your set width so boxes stay the size you expect.',
       status: 'learning',
     },
     {
       id: 'starter-3',
-      topic: 'Selectors & Specificity',
-      question:
-        'When two CSS rules target the same element, how does specificity decide which declaration wins?',
+      topic: 'Specificity',
+      question: 'When two CSS rules target the same element, which one wins?',
       answer:
-        'Browsers compare selectors in order of weight: inline styles, then ID selectors (`#id`), then classes, attributes, and pseudo-classes (`.class`, `:hover`), and finally element and pseudo-element selectors (`p`, `::before`). If specificity ties, the later rule in the stylesheet wins.',
+        'The more specific selector wins: inline styles beat IDs (`#id`), IDs beat classes (`.class`), and classes beat element tags (`p`). If both tie, the last rule in the file wins.',
       status: 'learning',
     },
     {
       id: 'starter-4',
       topic: 'CSS Selectors',
       question:
-        'What is the difference between a class selector (`.card`), an ID selector (`#hero`), and a descendant selector (`nav a`)?',
+        'What is the difference between `.card`, `#hero`, and `nav a` in CSS?',
       answer:
-        'A class selector (`.card`) can be reused on many elements, an ID selector (`#hero`) targets one unique element on the page, and a descendant selector (`nav a`) matches any <a> element nested anywhere inside a <nav>.',
+        '`.card` is a class you can reuse on many elements. `#hero` targets one unique element, and `nav a` styles any link inside a <nav>.',
       status: 'learning',
     },
     {
       id: 'starter-5',
       topic: 'Flexbox',
       question:
-        'In CSS Flexbox, what is the difference between `justify-content` and `align-items`?',
+        'In Flexbox, what is the difference between `justify-content` and `align-items`?',
       answer:
-        '`justify-content` distributes space and aligns flex items along the main axis (horizontal in a row, vertical in a column), while `align-items` aligns items along the perpendicular cross axis.',
+        '`justify-content` moves items along the main direction (left to right in a row). `align-items` lines them up across the opposite direction (top to bottom in a row).',
       status: 'learning',
     },
     {
       id: 'starter-6',
       topic: 'CSS Grid',
-      question:
-        'When is CSS Grid a better choice than Flexbox, and what does the `fr` unit represent?',
+      question: 'When should you use CSS Grid instead of Flexbox, and what is `1fr`?',
       answer:
-        'CSS Grid excels at two-dimensional layouts where you control both rows and columns at the same time (Flexbox is best for one-dimensional rows or columns). The `fr` unit represents a fraction of the available free space in the grid container.',
+        'Use Grid when you need to control both rows and columns at once (Flexbox is best for one row or one column). `1fr` means one equal share of the free space left.',
       status: 'learning',
     },
     {
       id: 'starter-7',
       topic: 'Media Queries',
-      question:
-        'What is a mobile-first media query strategy, and how is it written in CSS?',
+      question: 'What does mobile-first CSS mean, and how do you write it?',
       answer:
-        'Mobile-first CSS writes base styles for small screens first, then progressively enhances the layout for wider screens using `@media (min-width: ...)` breakpoints. This keeps mobile styles lightweight and avoids overriding complex desktop rules.',
+        'You style the page for small phones first, then add `@media (min-width: ...)` rules for tablets and desktops. This keeps your CSS simple and clean.',
       status: 'learning',
     },
     {
       id: 'starter-8',
       topic: 'Viewport Meta Tag',
-      question:
-        'Why is <meta name="viewport" content="width=device-width, initial-scale=1.0"> essential for responsive web pages?',
+      question: 'Why do responsive websites need the viewport meta tag?',
       answer:
-        'Without it, mobile browsers render the page as if it were a wide desktop screen and zoom it out, making text tiny and media queries misfire. Setting `width=device-width` matches the CSS viewport to the device screen width at a 1:1 scale.',
+        'Without it, phones shrink the whole desktop page down so text looks tiny. Adding <meta name="viewport" content="width=device-width, initial-scale=1.0"> matches the page width to the phone screen.',
       status: 'learning',
     },
     {
       id: 'starter-9',
-      topic: 'Accessibility · Alt Text',
-      question:
-        'How should you write `alt` attributes for informative images compared with purely decorative images?',
+      topic: 'Alt Text',
+      question: 'How should you write `alt` text for useful images vs decorative images?',
       answer:
-        'Informative images need concise, descriptive `alt` text conveying the same information as the image (without writing "image of"). Purely decorative images should use an empty `alt=""` so screen readers skip them cleanly.',
+        'For useful images, write a short description of what the image shows. For purely decorative images, leave it empty (`alt=""`) so screen readers skip it.',
       status: 'learning',
     },
     {
       id: 'starter-10',
-      topic: 'Accessibility · Keyboard',
-      question:
-        'What makes a website usable with a keyboard alone, and why should you avoid setting `outline: none` without a replacement?',
+      topic: 'Keyboard Access',
+      question: 'Why should you keep visible focus outlines on buttons and links?',
       answer:
-        'Use native interactive elements (<button>, <a href>, form controls) in a logical tab order, support Enter and Space activation, and keep a clear `:focus-visible` indicator. Removing focus outlines hides where keyboard users are on the page.',
+        'People who browse with a keyboard rely on the focus outline to see where they are on the page. Always use real <button> and <a> tags and never remove `:focus-visible` outlines.',
       status: 'learning',
     },
     {
       id: 'starter-11',
       topic: 'Colour Contrast',
-      question:
-        'What are the WCAG AA minimum contrast ratios for normal text and large text, and why should state never rely on colour alone?',
+      question: 'What contrast ratio does WCAG AA ask for, and why not use colour alone?',
       answer:
-        'WCAG AA requires at least 4.5:1 contrast for normal body text and 3:1 for large text (18pt regular or 14pt bold). Pairing colour with text labels, icons, or borders ensures users with colour vision deficiency still understand every state.',
+        'Normal text needs at least 4.5:1 contrast and large text needs 3:1 so everyone can read it easily. Add labels or icons alongside colour so colour-blind users never miss anything.',
       status: 'learning',
     },
     {
       id: 'starter-12',
       topic: 'Typography',
-      question:
-        'What typography settings make body copy comfortable to read on the web?',
+      question: 'What simple font rules make website text easy to read?',
       answer:
-        'Aim for at least `1rem` (16px) body text, a `line-height` between 1.5 and 1.7, and a readable line length (measure) of roughly 45 to 75 characters. Limit font families to one or two and use size and weight to establish a clear hierarchy.',
+        'Use at least `16px` (`1rem`) for body text, a `line-height` around 1.5 to 1.7, and keep lines about 50 to 75 characters wide. Stick to one or two clean font families.',
       status: 'learning',
     },
     {
       id: 'starter-13',
-      topic: 'Layout Principles',
-      question:
-        'How do visual hierarchy, proximity, alignment, and white space work together in a web layout?',
+      topic: 'Layout Basics',
+      question: 'Why are white space, alignment, and grouping important in web design?',
       answer:
-        'Visual hierarchy guides the eye to what matters most, proximity groups related items together, alignment creates order across sections, and generous white space reduces cognitive load so content feels calm and scannable.',
+        'Grouping puts related items together, alignment keeps sections neat, and white space gives your eyes room to breathe so the page feels calm instead of crowded.',
       status: 'learning',
     },
     {
       id: 'starter-14',
       topic: 'File Structure',
-      question:
-        'Why should a web project organise files into clear folders with lowercase names and relative paths?',
+      question: 'Why should project files use lowercase names, folders, and relative paths?',
       answer:
-        'Separating HTML, CSS, JavaScript, and media into consistent lowercase folders (avoiding spaces) prevents broken links on case-sensitive web servers, makes projects easier to maintain, and ensures relative paths like `./style.css` work anywhere the site is hosted.',
+        'Lowercase names without spaces prevent broken links on web servers. Organising files into neat folders with relative paths like `./style.css` keeps the site easy to maintain.',
       status: 'learning',
     },
     {
       id: 'starter-15',
       topic: 'Image Formats',
-      question:
-        'When should you choose SVG, PNG, JPEG, or WebP for images on a website?',
+      question: 'When should you pick SVG, JPEG, PNG, or WebP for images?',
       answer:
-        'Use SVG for scalable icons and simple vector graphics, JPEG for photographs where small file size matters, PNG when lossless detail or sharp transparency is needed, and WebP as a modern default offering strong compression for both photos and transparency.',
+        'Use SVG for crisp icons and logos, JPEG for photos, PNG when you need clear transparent edges, and WebP as a modern choice for small, fast-loading images.',
       status: 'learning',
     },
   ];
 
   const VALID_THEMES = ['navy', 'forest', 'terracotta', 'charcoal'];
-  const VALID_CARD_STYLES = ['index', 'pastel', 'blueprint', 'midnight'];
 
   /* 2. Application state */
   let cards = [];
@@ -165,7 +153,6 @@
   let feedbackTimer = null;
 
   let activeTheme = 'navy';
-  let activeCardStyle = 'index';
 
   /* 3. DOM element references */
   const htmlEl = document.documentElement;
@@ -213,7 +200,6 @@
   const feedbackTextEl = document.getElementById('feedback-text');
   const undoBtn = document.getElementById('undo-btn');
 
-  const cardStyleBtns = Array.from(document.querySelectorAll('.style-option'));
   const themeSwatchBtns = Array.from(document.querySelectorAll('.theme-swatch'));
 
   const generateSectionEl = document.getElementById('generate-section');
@@ -251,22 +237,16 @@
         if (parsed && VALID_THEMES.includes(parsed.theme)) {
           activeTheme = parsed.theme;
         }
-        if (parsed && VALID_CARD_STYLES.includes(parsed.cardStyle)) {
-          activeCardStyle = parsed.cardStyle;
-        }
       }
     } catch (_error) {
-      // Fall back to default Oxford Navy & Ruled Index Card
+      // Fall back to default Oxford Navy theme
     }
     applyVisualPreferences();
   }
 
   function savePreferences() {
     try {
-      window.localStorage.setItem(
-        PREFS_KEY,
-        JSON.stringify({ theme: activeTheme, cardStyle: activeCardStyle })
-      );
+      window.localStorage.setItem(PREFS_KEY, JSON.stringify({ theme: activeTheme }));
     } catch (_error) {
       // Ignore storage errors silently
     }
@@ -274,13 +254,6 @@
 
   function applyVisualPreferences() {
     htmlEl.setAttribute('data-theme', activeTheme);
-    htmlEl.setAttribute('data-card-style', activeCardStyle);
-
-    cardStyleBtns.forEach((btn) => {
-      const isSelected = btn.dataset.cardStyle === activeCardStyle;
-      btn.classList.toggle('is-active', isSelected);
-      btn.setAttribute('aria-pressed', String(isSelected));
-    });
 
     themeSwatchBtns.forEach((btn) => {
       const isSelected = btn.dataset.theme === activeTheme;
@@ -290,6 +263,8 @@
   }
 
   function loadState() {
+    const starterById = new Map(STARTER_CARDS.map((card) => [card.id, card]));
+
     try {
       const saved = window.localStorage.getItem(STORAGE_KEY);
       if (!saved) {
@@ -309,16 +284,25 @@
               item.question.trim() !== '' &&
               item.answer.trim() !== ''
           )
-          .map((item, idx) => ({
-            id: typeof item.id === 'string' ? item.id : `card-${Date.now()}-${idx}`,
-            topic:
-              typeof item.topic === 'string' && item.topic.trim()
-                ? item.topic.trim()
-                : 'Web Design',
-            question: item.question.trim(),
-            answer: item.answer.trim(),
-            status: item.status === 'known' ? 'known' : 'learning',
-          }));
+          .map((item, idx) => {
+            const id = typeof item.id === 'string' ? item.id : `card-${Date.now()}-${idx}`;
+            const freshStarter = starterById.get(id);
+            const status = item.status === 'known' ? 'known' : 'learning';
+            // Refresh built-in starter cards with the simpler wording while keeping progress
+            if (freshStarter) {
+              return { ...freshStarter, status };
+            }
+            return {
+              id,
+              topic:
+                typeof item.topic === 'string' && item.topic.trim()
+                  ? item.topic.trim()
+                  : 'Web Design',
+              question: item.question.trim(),
+              answer: item.answer.trim(),
+              status,
+            };
+          });
 
         const savedIndex = Number.isInteger(parsed.currentIndex) ? parsed.currentIndex : 0;
         currentIndex = cards.length > 0 ? Math.max(0, Math.min(savedIndex, cards.length - 1)) : 0;
@@ -849,16 +833,6 @@
 
   filterTabBtns.forEach((btn) => {
     btn.addEventListener('click', () => setFilter(btn.dataset.filter || 'all'));
-  });
-
-  cardStyleBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const style = btn.dataset.cardStyle;
-      if (!style || !VALID_CARD_STYLES.includes(style)) return;
-      activeCardStyle = style;
-      applyVisualPreferences();
-      savePreferences();
-    });
   });
 
   themeSwatchBtns.forEach((btn) => {

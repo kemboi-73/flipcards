@@ -137,18 +137,18 @@ async function startServer() {
 
       const difficultyMap: Record<string, string> = {
         'Core Exam':
-          'Focus on core undergraduate exam definitions, conceptual distinctions, and best practices.',
+          'Focus on basic exam ideas explained in simple everyday words.',
         'Practical Code':
-          'Focus on practical HTML/CSS syntax, real layout scenarios, and common debugging pitfalls.',
+          'Focus on simple, practical HTML and CSS examples that are easy to remember.',
         'Deep Dive':
-          'Focus on nuanced edge cases, WCAG accessibility standards, responsive design trade-offs, and performance.',
+          'Focus on helpful real-world web design tips explained simply without heavy jargon.',
       };
       const difficultyGuidance = difficultyMap[rawDifficulty] ?? difficultyMap['Core Exam'];
 
       const topicGuidance =
         rawTopic && rawTopic.toLowerCase() !== 'all comp 316 core topics'
           ? `Focus specifically on the topic: "${rawTopic}" within COMP 316 - Web Design Core.`
-          : 'Cover a diverse mix of COMP 316 - Web Design Core topics (semantic HTML, CSS box model, selectors & specificity, Flexbox, CSS Grid, responsive media queries, viewport meta tag, WCAG accessibility, typography, colour contrast, layout principles, file structure, image formats, forms, and web performance).';
+          : 'Cover a mix of COMP 316 - Web Design Core topics (semantic HTML, CSS box model, selectors, Flexbox, CSS Grid, media queries, viewport meta tag, accessibility, typography, colour contrast, layout, file structure, and image formats).';
 
       const avoidClause =
         existingQuestions.length > 0
@@ -156,9 +156,9 @@ async function startServer() {
           : '';
 
       const systemInstruction =
-        'You are a university web design instructor writing crisp, high-yield study flashcards for COMP 316 (Web Design Core). Keep each question clear and self-contained (1 sentence), and each answer concise, accurate, and memorable (2 to 3 sentences). Use backticks around CSS properties or selectors and angle brackets for HTML tags.';
+        'You are a friendly web design tutor creating COMP 316 flashcards. Use very simple, plain, everyday English so students can understand every card right away. Keep each question short (1 simple sentence) and each answer super clear and brief (1 to 2 short sentences, no complex jargon). Wrap CSS properties in backticks and HTML tags in angle brackets.';
 
-      const prompt = `Generate exactly ${count} new revision flashcards for COMP 316 - Web Design Core.\n${topicGuidance}\n${difficultyGuidance}${avoidClause}`;
+      const prompt = `Generate exactly ${count} simple, easy-to-understand revision flashcards for COMP 316 - Web Design Core.\n${topicGuidance}\n${difficultyGuidance}${avoidClause}`;
 
       const ai = getGeminiClient();
       const generatedCards = await generateFlashcardsWithRetry(ai, prompt, systemInstruction);

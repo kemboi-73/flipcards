@@ -507,8 +507,9 @@ textarea {
   bottom: 0.48rem;
   width: calc(100% - 1.5rem);
   height: 2.5rem;
-  background-color: #fbfaf6;
-  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.055);
+  background-color: #262f42;
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 6px 16px rgba(10, 14, 24, 0.16);
   z-index: 0;
 }
 
@@ -516,19 +517,10 @@ textarea {
   bottom: 0;
   width: calc(100% - 3rem);
   height: 2.25rem;
-  background-color: #f3f1eb;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
-  z-index: -1;
-}
-
-html[data-card-style="midnight"] .deck-stack::before {
-  background-color: #262f42;
-  border-color: rgba(255, 255, 255, 0.08);
-}
-
-html[data-card-style="midnight"] .deck-stack::after {
   background-color: #1f2737;
   border-color: rgba(255, 255, 255, 0.06);
+  box-shadow: 0 4px 12px rgba(10, 14, 24, 0.12);
+  z-index: -1;
 }
 
 .deck-stack.is-single::before,
@@ -575,7 +567,7 @@ html[data-card-style="midnight"] .deck-stack::after {
   transform: rotateY(180deg);
 }
 
-/* Shared card face base */
+/* Midnight Flashcard Surface (front & back faces) */
 .card-face {
   grid-area: 1 / 1;
   position: relative;
@@ -583,8 +575,11 @@ html[data-card-style="midnight"] .deck-stack::after {
   min-height: 100%;
   padding: clamp(1.375rem, 4vw, 2.25rem);
   border-radius: var(--radius-card);
-  border: 1px solid var(--border-subtle);
-  box-shadow: var(--shadow-card);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #f5f7fb;
+  box-shadow: 0 6px 14px rgba(10, 14, 24, 0.14),
+    0 20px 44px rgba(10, 14, 24, 0.24),
+    0 1px 0 rgba(255, 255, 255, 0.08) inset;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   display: flex;
@@ -592,152 +587,35 @@ html[data-card-style="midnight"] .deck-stack::after {
   justify-content: space-between;
   gap: 1.5rem;
   overflow: hidden;
-  transition: box-shadow 200ms ease, border-color 200ms ease,
-    background-color 220ms ease, color 220ms ease;
+  transition: box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.card-face--front {
+  background-color: #1b2230;
 }
 
 .card-face--back {
+  background-color: #131925;
   transform: rotateY(180deg);
 }
 
 .flashcard:hover .card-face {
-  box-shadow: var(--shadow-card-hover);
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow: 0 8px 18px rgba(10, 14, 24, 0.18),
+    0 24px 52px rgba(10, 14, 24, 0.3),
+    0 1px 0 rgba(255, 255, 255, 0.12) inset;
 }
 
-/* Binder ring hole-punch detail (authentic physical flashcard cue) */
+/* Binder ring hole-punch detail on the physical midnight card */
 .binder-punch {
   width: 0.85rem;
   height: 0.85rem;
   border-radius: 999px;
-  background-color: var(--bg-page);
-  border: 1px solid rgba(0, 0, 0, 0.14);
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.18);
+  background-color: #0d121c;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45);
   flex-shrink: 0;
   margin-right: 0.2rem;
-}
-
-/* --- CARD DESIGN 1: Classic 3x5 Ruled Index Card (Default) --- */
-html[data-card-style="index"] .card-face--front {
-  background-color: #fffef9;
-  /* Pale powder-blue horizontal ruled lines across the index card body */
-  background-image: repeating-linear-gradient(
-    to bottom,
-    transparent 0,
-    transparent 2.15rem,
-    rgba(116, 162, 214, 0.24) 2.15rem,
-    rgba(116, 162, 214, 0.24) calc(2.15rem + 1px)
-  );
-  background-position: 0 4.25rem;
-}
-
-html[data-card-style="index"] .card-face--back {
-  background-color: #fcf9f0;
-  background-image: repeating-linear-gradient(
-    to bottom,
-    transparent 0,
-    transparent 2.15rem,
-    rgba(116, 162, 214, 0.22) 2.15rem,
-    rgba(116, 162, 214, 0.22) calc(2.15rem + 1px)
-  );
-  background-position: 0 4.25rem;
-}
-
-/* Signature coral-red horizontal header line of real index cards */
-html[data-card-style="index"] .card-header {
-  border-bottom: 2px solid rgba(214, 98, 92, 0.55);
-  background-color: inherit;
-}
-
-/* --- CARD DESIGN 2: Warm Pastel Study Note --- */
-html[data-card-style="pastel"] .card-face--front {
-  background-color: #fef9e8;
-  border-top: 5px solid #d9a74a;
-}
-
-html[data-card-style="pastel"] .card-face--back {
-  background-color: #eef7f1;
-  border-top: 5px solid #4d8f6d;
-}
-
-html[data-card-style="pastel"] .card-header {
-  border-bottom: 1px solid rgba(28, 25, 23, 0.1);
-}
-
-/* --- CARD DESIGN 3: Architectural Blueprint Grid --- */
-html[data-card-style="blueprint"] .card-face--front {
-  background-color: #f8fbff;
-  background-image:
-    linear-gradient(to right, rgba(46, 102, 168, 0.085) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(46, 102, 168, 0.085) 1px, transparent 1px);
-  background-size: 22px 22px;
-  border-color: rgba(46, 102, 168, 0.24);
-}
-
-html[data-card-style="blueprint"] .card-face--back {
-  background-color: #f0f6fe;
-  background-image:
-    linear-gradient(to right, rgba(46, 102, 168, 0.1) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(46, 102, 168, 0.1) 1px, transparent 1px);
-  background-size: 22px 22px;
-  border-color: rgba(46, 102, 168, 0.28);
-}
-
-html[data-card-style="blueprint"] .card-header {
-  border-bottom: 1px dashed rgba(46, 102, 168, 0.32);
-}
-
-/* --- CARD DESIGN 4: Midnight Ink Dark Flashcard --- */
-html[data-card-style="midnight"] .card-face--front {
-  background-color: #1b2230;
-  border-color: rgba(255, 255, 255, 0.12);
-  color: #f5f7fb;
-  box-shadow: 0 18px 42px rgba(10, 14, 24, 0.28);
-}
-
-html[data-card-style="midnight"] .card-face--back {
-  background-color: #141a26;
-  border-color: rgba(255, 255, 255, 0.12);
-  color: #f5f7fb;
-  box-shadow: 0 18px 42px rgba(10, 14, 24, 0.32);
-}
-
-html[data-card-style="midnight"] .card-header {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-}
-
-html[data-card-style="midnight"] .card-question,
-html[data-card-style="midnight"] .card-answer {
-  color: #f7f8fa;
-  letter-spacing: 0.005em;
-}
-
-html[data-card-style="midnight"] .card-topic,
-html[data-card-style="midnight"] .card-side-name {
-  color: #d1d8e6;
-}
-
-html[data-card-style="midnight"] .card-index-tag,
-html[data-card-style="midnight"] .flip-cue {
-  color: #9ba6bc;
-}
-
-html[data-card-style="midnight"] .card-status {
-  color: #f3c47d;
-}
-
-html[data-card-style="midnight"] .card-status.is-known {
-  color: #7ee0ad;
-}
-
-html[data-card-style="midnight"] .card-question code,
-html[data-card-style="midnight"] .card-answer code {
-  background-color: rgba(255, 255, 255, 0.11);
-  color: #ffffff;
-}
-
-html[data-card-style="midnight"] .binder-punch {
-  background-color: #0e131d;
-  border-color: rgba(255, 255, 255, 0.16);
 }
 
 /* Card internal header, prose body, and footer */
@@ -747,7 +625,7 @@ html[data-card-style="midnight"] .binder-punch {
   align-items: center;
   gap: 0.75rem;
   padding-bottom: 0.85rem;
-  border-bottom: 1px solid var(--border-subtle);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
   font-size: 0.8125rem;
 }
 
@@ -767,34 +645,34 @@ html[data-card-style="midnight"] .binder-punch {
   font-family: var(--font-mono);
   font-size: 0.78rem;
   font-weight: 500;
-  color: var(--ink-muted);
+  color: #9ba6bc;
   font-variant-numeric: tabular-nums;
 }
 
 .meta-sep {
-  color: var(--border-medium);
+  color: rgba(255, 255, 255, 0.24);
 }
 
 .card-topic {
   font-weight: 600;
-  color: var(--ink-secondary);
+  color: #d6ddeb;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .card-side-name {
-  color: var(--ink-muted);
+  color: #a9b4c9;
   font-weight: 500;
 }
 
 .card-status {
   font-weight: 600;
-  color: var(--amber-ink);
+  color: #f4c67d;
 }
 
 .card-status.is-known {
-  color: var(--sage-ink);
+  color: #82e3b0;
 }
 
 .card-body {
@@ -814,28 +692,29 @@ html[data-card-style="midnight"] .binder-punch {
   font-size: clamp(1.3rem, 3.4vw, 1.8rem);
   font-weight: 500;
   line-height: 1.38;
-  letter-spacing: -0.015em;
-  color: var(--ink-primary);
+  letter-spacing: -0.005em;
+  color: #f8f9fc;
   text-wrap: balance;
 }
 
 .card-answer {
   margin: 0;
-  max-width: 52ch;
-  font-size: clamp(1rem, 2.3vw, 1.125rem);
+  max-width: 48ch;
+  font-size: clamp(1.02rem, 2.3vw, 1.15rem);
   font-weight: 400;
   line-height: 1.7;
-  color: var(--ink-primary);
+  letter-spacing: 0.005em;
+  color: #eef1f7;
 }
 
 .card-question code,
 .card-answer code {
   font-family: var(--font-mono);
-  font-size: 0.8em;
-  padding: 0.12em 0.38em;
-  background-color: var(--bg-subtle);
+  font-size: 0.82em;
+  padding: 0.14em 0.4em;
+  background-color: rgba(255, 255, 255, 0.12);
   border-radius: 0.35rem;
-  color: var(--ink-primary);
+  color: #ffffff;
   overflow-wrap: anywhere;
 }
 
@@ -849,7 +728,7 @@ html[data-card-style="midnight"] .binder-punch {
   align-items: center;
   gap: 0.45rem;
   font-size: 0.8125rem;
-  color: var(--ink-muted);
+  color: #9ba6bc;
 }
 
 .flip-cue .icon {
@@ -1072,19 +951,13 @@ html[data-card-style="midnight"] .binder-punch {
   border-radius: var(--radius-small);
 }
 
-/* 12. Card Design & Site Colour Studio Panel */
+/* 12. Site Colour Theme Studio Panel */
 .studio-section {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-card);
   padding: 1.375rem;
   scroll-margin-top: 5rem;
-}
-
-.studio-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
 }
 
 .studio-heading {
@@ -1094,14 +967,12 @@ html[data-card-style="midnight"] .binder-punch {
   color: var(--ink-primary);
 }
 
-.style-options,
 .theme-swatches {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 0.55rem;
+  gap: 0.6rem;
 }
 
-.style-option,
 .theme-swatch {
   display: flex;
   align-items: center;
@@ -1119,59 +990,17 @@ html[data-card-style="midnight"] .binder-punch {
   transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
 }
 
-.style-option:hover,
 .theme-swatch:hover {
   border-color: var(--border-strong);
   color: var(--ink-primary);
 }
 
-.style-option.is-active,
 .theme-swatch.is-active {
   background-color: var(--bg-surface);
   border-color: var(--accent-bg);
   color: var(--ink-primary);
   font-weight: 600;
   box-shadow: 0 0 0 2px var(--accent-ring);
-}
-
-/* Miniature paper card thumbnails inside style buttons */
-.mini-card {
-  width: 1.65rem;
-  height: 1.15rem;
-  border-radius: 0.25rem;
-  border: 1px solid rgba(0, 0, 0, 0.16);
-  flex-shrink: 0;
-}
-
-.mini-card--index {
-  background-color: #fffef9;
-  background-image:
-    linear-gradient(to bottom, transparent 28%, #d6625c 28%, #d6625c 36%, transparent 36%),
-    repeating-linear-gradient(
-      to bottom,
-      transparent 0,
-      transparent 4px,
-      rgba(116, 162, 214, 0.45) 4px,
-      rgba(116, 162, 214, 0.45) 5px
-    );
-}
-
-.mini-card--pastel {
-  background-color: #fef9e8;
-  border-top: 3px solid #d9a74a;
-}
-
-.mini-card--blueprint {
-  background-color: #f4f9ff;
-  background-image:
-    linear-gradient(to right, rgba(46, 102, 168, 0.28) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(46, 102, 168, 0.28) 1px, transparent 1px);
-  background-size: 5px 5px;
-}
-
-.mini-card--midnight {
-  background-color: #1b2230;
-  border-color: rgba(255, 255, 255, 0.25);
 }
 
 /* Colour theme swatch dots */
@@ -1577,9 +1406,8 @@ html[data-card-style="midnight"] .binder-punch {
     gap: 0.625rem;
   }
 
-  .studio-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 1.75rem;
+  .theme-swatches {
+    grid-template-columns: repeat(4, 1fr);
   }
 
   .generate-fields {
