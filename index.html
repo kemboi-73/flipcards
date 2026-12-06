@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="navy" data-card-style="index">
+  <head>
+    <!-- Document metadata and responsive viewport configuration -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>COMP 316 Flashcards</title>
+    <meta
+      name="description"
+      content="A tactile flashcard revision studio for COMP 316 - Web Design Core with physical index card styles, colour themes, localStorage persistence, and Gemini card generation."
+    />
+    <meta property="og:title" content="COMP 316 Flashcards" />
+    <meta
+      property="og:description"
+      content="A tactile flashcard revision studio for COMP 316 - Web Design Core with physical index card styles, colour themes, localStorage persistence, and Gemini card generation."
+    />
+    <meta property="og:type" content="website" />
+
+    <!-- Editorial Google Fonts pairing: Fraunces (display serif), Plus Jakarta Sans (UI), JetBrains Mono (code) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- External stylesheet -->
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <!-- Coloured Top Navigation Bar (3-zone layout: Brand, Nav Links, Primary CTA) -->
+    <header class="top-navbar">
+      <div class="navbar-inner">
+        <a href="#study-stage" class="brand-wordmark">COMP 316 Flashcards</a>
+
+        <nav class="navbar-links" aria-label="Primary navigation">
+          <a href="#study-stage" class="nav-link">Study Deck</a>
+          <a href="#style-studio" class="nav-link">Card Designs</a>
+          <a href="#generate-section" class="nav-link">Generate More</a>
+          <a href="#add-card-section" class="nav-link">Add Card</a>
+        </nav>
+
+        <div class="navbar-action">
+          <button
+            type="button"
+            class="btn-nav-cta"
+            id="nav-generate-btn"
+            aria-label="Jump to Generate More flashcards with Gemini"
+          >
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z" />
+            </svg>
+            <span>Generate More</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main page container -->
+    <div class="page-wrapper">
+      <!-- Compact hero summary strip with course subtitle and live mastery bar -->
+      <section class="hero-strip" aria-label="Course header and mastery progress">
+        <div class="hero-copy">
+          <h1 class="hero-title">Web Design Core Revision</h1>
+          <p class="hero-subtitle">
+            Flip physical index cards, test your recall, and generate fresh COMP 316 exam prompts.
+          </p>
+        </div>
+
+        <div class="mastery-box" aria-label="Revision mastery progress">
+          <div class="progress-stats">
+            <span id="progress-percent" class="progress-percent">0%</span>
+            <span id="progress-summary" class="progress-summary">0 known &middot; 15 still learning</span>
+          </div>
+          <div
+            class="progress-track"
+            role="progressbar"
+            aria-label="Percentage of cards marked as known"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+            id="progress-bar"
+          >
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main study workspace -->
+      <main class="study-main" id="study-stage">
+        <!-- Toolbar: card counter and interactive All / Learning / Known filter tabs -->
+        <section class="toolbar-section" aria-label="Deck filters and position">
+          <p id="card-counter" class="card-counter">Card 1 of 15</p>
+
+          <div class="filter-tabs" role="group" aria-label="Filter flashcards by progress">
+            <button
+              type="button"
+              class="filter-tab is-active"
+              data-filter="all"
+              aria-pressed="true"
+              aria-label="Show all flashcards"
+            >
+              All <span class="tab-count" id="count-all">15</span>
+            </button>
+            <button
+              type="button"
+              class="filter-tab"
+              data-filter="learning"
+              aria-pressed="false"
+              aria-label="Show cards still learning"
+            >
+              Learning <span class="tab-count" id="count-learning">15</span>
+            </button>
+            <button
+              type="button"
+              class="filter-tab"
+              data-filter="known"
+              aria-pressed="false"
+              aria-label="Show known cards"
+            >
+              Known <span class="tab-count" id="count-known">0</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Physical Flashcard Stage (real 3x5 index card look + 3D flip animation) -->
+        <section class="card-section" aria-label="Active flashcard">
+          <div class="deck-stack" id="deck-stack">
+            <div class="flashcard-scene" id="flashcard-scene">
+              <div
+                class="flashcard"
+                id="flashcard"
+                role="button"
+                tabindex="0"
+                aria-pressed="false"
+                aria-label="Flashcard front. Press Enter or Space to flip to the answer."
+              >
+                <!-- Front face: question -->
+                <div class="card-face card-face--front" id="card-front">
+                  <div class="card-header">
+                    <div class="card-meta-left">
+                      <span class="binder-punch" aria-hidden="true"></span>
+                      <span class="card-index-tag" id="front-index">01</span>
+                      <span class="meta-sep" aria-hidden="true">/</span>
+                      <span class="card-topic" id="front-topic">Semantic HTML</span>
+                    </div>
+                    <div class="card-meta-right">
+                      <span class="card-side-name">Question</span>
+                      <span class="meta-sep" aria-hidden="true">&middot;</span>
+                      <span class="card-status" id="front-status">Still learning</span>
+                    </div>
+                  </div>
+
+                  <div class="card-body">
+                    <p class="card-question" id="card-question"></p>
+                  </div>
+
+                  <div class="card-footer">
+                    <span class="flip-cue">
+                      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                        <path d="M3 3v5h5" />
+                        <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+                        <path d="M16 16h5v5" />
+                      </svg>
+                      <span>Click card or press Space to flip for answer</span>
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Back face: answer -->
+                <div class="card-face card-face--back" id="card-back" aria-hidden="true">
+                  <div class="card-header">
+                    <div class="card-meta-left">
+                      <span class="binder-punch" aria-hidden="true"></span>
+                      <span class="card-index-tag" id="back-index">01</span>
+                      <span class="meta-sep" aria-hidden="true">/</span>
+                      <span class="card-topic" id="back-topic">Semantic HTML</span>
+                    </div>
+                    <div class="card-meta-right">
+                      <span class="card-side-name">Answer</span>
+                      <span class="meta-sep" aria-hidden="true">&middot;</span>
+                      <span class="card-status" id="back-status">Still learning</span>
+                    </div>
+                  </div>
+
+                  <div class="card-body">
+                    <p class="card-answer" id="card-answer"></p>
+                  </div>
+
+                  <div class="card-footer">
+                    <span class="flip-cue">
+                      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                        <path d="M3 3v5h5" />
+                        <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+                        <path d="M16 16h5v5" />
+                      </svg>
+                      <span>Click card or press Space to flip back to question</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Empty state shown when a filter has no matches or all cards are deleted -->
+          <div class="empty-state" id="empty-state" hidden>
+            <p class="empty-state-title" id="empty-state-title">No flashcards in this view</p>
+            <p class="empty-state-text" id="empty-state-text">
+              Add a new card below, generate fresh cards with Gemini, or restore the 15 starter cards.
+            </p>
+            <div class="empty-state-actions">
+              <button
+                type="button"
+                class="btn btn-primary"
+                id="empty-action-btn"
+                aria-label="Restore starter cards or view all cards"
+              >
+                Restore starter deck
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Clickable deck progress dots -->
+        <nav class="deck-dots-nav" id="deck-dots-nav" aria-label="Jump to flashcard">
+          <div class="deck-dots" id="deck-dots"></div>
+        </nav>
+
+        <!-- Primary study controls: confidence buttons, navigation, shuffle and delete -->
+        <section class="controls-section" id="controls-section" aria-label="Flashcard controls">
+          <div class="confidence-controls" role="group" aria-label="Mark your confidence on this card">
+            <button
+              type="button"
+              class="btn btn-outline btn-learning"
+              id="learning-btn"
+              aria-label="Mark current card as still learning"
+              aria-pressed="true"
+            >
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3 2" />
+              </svg>
+              <span>Still learning</span>
+            </button>
+
+            <button
+              type="button"
+              class="btn btn-outline btn-got-it"
+              id="known-btn"
+              aria-label="Mark current card as got it"
+              aria-pressed="false"
+            >
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 6 9 17l-5-5" />
+              </svg>
+              <span>Got it</span>
+            </button>
+          </div>
+
+          <div class="deck-controls">
+            <div class="nav-group" role="group" aria-label="Card navigation">
+              <button
+                type="button"
+                class="btn btn-primary"
+                id="prev-btn"
+                aria-label="Go to previous flashcard"
+              >
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m15 18-6-6 6-6" />
+                </svg>
+                <span>Previous</span>
+              </button>
+
+              <button
+                type="button"
+                class="btn btn-primary"
+                id="next-btn"
+                aria-label="Go to next flashcard"
+              >
+                <span>Next</span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m9 18 6-6-6-6" />
+                </svg>
+              </button>
+            </div>
+
+            <div class="utility-group" role="group" aria-label="Deck actions">
+              <button
+                type="button"
+                class="btn btn-outline"
+                id="shuffle-btn"
+                aria-label="Shuffle flashcard order"
+              >
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22" />
+                  <path d="m18 2 4 4-4 4" />
+                  <path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2" />
+                  <path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8" />
+                  <path d="m18 14 4 4-4 4" />
+                </svg>
+                <span>Shuffle</span>
+              </button>
+
+              <button
+                type="button"
+                class="btn btn-outline btn-delete"
+                id="delete-btn"
+                aria-label="Delete current flashcard"
+              >
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 6h18" />
+                  <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+                  <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+                </svg>
+                <span>Delete</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Inline status feedback bar (with Undo after deleting a card) -->
+          <div class="feedback-bar" id="feedback-bar" role="status" aria-live="polite">
+            <span id="feedback-text" class="feedback-text"></span>
+            <button
+              type="button"
+              id="undo-btn"
+              class="text-action"
+              aria-label="Undo deleting the last flashcard"
+              hidden
+            >
+              Undo delete
+            </button>
+          </div>
+        </section>
+
+        <!-- Card Designs & Colour Theme Studio -->
+        <section class="studio-section" id="style-studio" aria-label="Flashcard designs and colour theme">
+          <div class="studio-grid">
+            <!-- Physical card style picker -->
+            <div class="studio-block">
+              <h2 class="studio-heading">Card Design</h2>
+              <div class="style-options" role="group" aria-label="Choose flashcard visual design">
+                <button
+                  type="button"
+                  class="style-option is-active"
+                  data-card-style="index"
+                  aria-pressed="true"
+                  aria-label="Classic Ruled Index Card design"
+                >
+                  <span class="mini-card mini-card--index" aria-hidden="true"></span>
+                  <span>Ruled Index</span>
+                </button>
+
+                <button
+                  type="button"
+                  class="style-option"
+                  data-card-style="pastel"
+                  aria-pressed="false"
+                  aria-label="Warm Pastel Note Card design"
+                >
+                  <span class="mini-card mini-card--pastel" aria-hidden="true"></span>
+                  <span>Study Note</span>
+                </button>
+
+                <button
+                  type="button"
+                  class="style-option"
+                  data-card-style="blueprint"
+                  aria-pressed="false"
+                  aria-label="Architectural Blueprint Grid design"
+                >
+                  <span class="mini-card mini-card--blueprint" aria-hidden="true"></span>
+                  <span>Blueprint</span>
+                </button>
+
+                <button
+                  type="button"
+                  class="style-option"
+                  data-card-style="midnight"
+                  aria-pressed="false"
+                  aria-label="Midnight Ink Dark Card design"
+                >
+                  <span class="mini-card mini-card--midnight" aria-hidden="true"></span>
+                  <span>Midnight</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Top navigation & accent colour theme picker -->
+            <div class="studio-block">
+              <h2 class="studio-heading">Site Colour Theme</h2>
+              <div class="theme-swatches" role="group" aria-label="Choose site colour palette">
+                <button
+                  type="button"
+                  class="theme-swatch is-active"
+                  data-theme="navy"
+                  aria-pressed="true"
+                  aria-label="Oxford Navy theme"
+                >
+                  <span class="swatch-circle swatch--navy" aria-hidden="true"></span>
+                  <span>Oxford Navy</span>
+                </button>
+
+                <button
+                  type="button"
+                  class="theme-swatch"
+                  data-theme="forest"
+                  aria-pressed="false"
+                  aria-label="Botanical Pine theme"
+                >
+                  <span class="swatch-circle swatch--forest" aria-hidden="true"></span>
+                  <span>Botanical Pine</span>
+                </button>
+
+                <button
+                  type="button"
+                  class="theme-swatch"
+                  data-theme="terracotta"
+                  aria-pressed="false"
+                  aria-label="Studio Terracotta theme"
+                >
+                  <span class="swatch-circle swatch--terracotta" aria-hidden="true"></span>
+                  <span>Terracotta</span>
+                </button>
+
+                <button
+                  type="button"
+                  class="theme-swatch"
+                  data-theme="charcoal"
+                  aria-pressed="false"
+                  aria-label="Classic Charcoal theme"
+                >
+                  <span class="swatch-circle swatch--charcoal" aria-hidden="true"></span>
+                  <span>Charcoal</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Generate More Flashcards via Server-Side Gemini API -->
+        <section class="generate-section" id="generate-section" aria-label="Generate more flashcards with Gemini">
+          <div class="section-header-row">
+            <div>
+              <h2 class="section-title">Generate More Flashcards</h2>
+              <p class="section-subtitle">
+                Expand your COMP 316 deck with fresh exam-ready questions tailored to any web design topic.
+              </p>
+            </div>
+          </div>
+
+          <form class="generate-form" id="generate-form" novalidate>
+            <div class="generate-fields">
+              <div class="form-field form-field--topic">
+                <label class="form-label" for="gen-topic-input">Topic focus</label>
+                <input
+                  type="text"
+                  id="gen-topic-input"
+                  name="topic"
+                  class="form-input"
+                  list="comp316-topics"
+                  placeholder="All COMP 316 Core Topics (or type any topic)"
+                  maxlength="100"
+                />
+                <datalist id="comp316-topics">
+                  <option value="All COMP 316 Core Topics"></option>
+                  <option value="Semantic HTML & Document Structure"></option>
+                  <option value="CSS Box Model & Positioning"></option>
+                  <option value="CSS Selectors & Specificity"></option>
+                  <option value="Flexbox & CSS Grid Layouts"></option>
+                  <option value="Responsive Design & Media Queries"></option>
+                  <option value="Web Accessibility & WCAG Contrast"></option>
+                  <option value="Typography & Visual Hierarchy"></option>
+                  <option value="Web Image Formats & Performance"></option>
+                  <option value="HTML Forms & Validation"></option>
+                </datalist>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="gen-count-select">Number of cards</label>
+                <select id="gen-count-select" name="count" class="form-select">
+                  <option value="3">3 new cards</option>
+                  <option value="5" selected>5 new cards</option>
+                  <option value="8">8 new cards</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="gen-difficulty-select">Study style</label>
+                <select id="gen-difficulty-select" name="difficulty" class="form-select">
+                  <option value="Core Exam" selected>Core Exam</option>
+                  <option value="Practical Code">Practical Code</option>
+                  <option value="Deep Dive">Deep Dive</option>
+                </select>
+              </div>
+            </div>
+
+            <p id="generate-error" class="form-error" role="alert" hidden></p>
+
+            <div class="generate-actions">
+              <button
+                type="submit"
+                class="btn btn-accent"
+                id="generate-submit-btn"
+                aria-label="Generate new flashcards with Gemini"
+              >
+                <svg class="icon icon-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z" />
+                </svg>
+                <span id="generate-btn-label">Generate More Cards</span>
+              </button>
+              <span class="generate-hint" id="generate-status" aria-live="polite">
+                Avoids repeating your existing questions
+              </span>
+            </div>
+          </form>
+        </section>
+
+        <!-- Collapsible drawer to manually add a custom flashcard -->
+        <section class="add-card-section" id="add-card-section" aria-label="Add a custom flashcard">
+          <details class="add-card-panel" id="add-card-panel">
+            <summary class="add-card-summary">
+              <span class="summary-title">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14" />
+                  <path d="M12 5v14" />
+                </svg>
+                <span>Write your own flashcard</span>
+              </span>
+              <span class="summary-chevron" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </span>
+            </summary>
+
+            <form class="add-card-form" id="add-card-form" novalidate>
+              <div class="form-field">
+                <label class="form-label" for="topic-input">
+                  Topic <span class="label-optional">(optional)</span>
+                </label>
+                <input
+                  type="text"
+                  id="topic-input"
+                  name="topic"
+                  class="form-input"
+                  placeholder="e.g. CSS Grid, Accessibility, Typography"
+                  maxlength="48"
+                />
+              </div>
+
+              <div class="form-grid">
+                <div class="form-field">
+                  <label class="form-label" for="question-input">Front &middot; Question</label>
+                  <textarea
+                    id="question-input"
+                    name="question"
+                    class="form-textarea"
+                    rows="3"
+                    placeholder="Write the revision prompt or question..."
+                    required
+                  ></textarea>
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="answer-input">Back &middot; Answer</label>
+                  <textarea
+                    id="answer-input"
+                    name="answer"
+                    class="form-textarea"
+                    rows="3"
+                    placeholder="Write a clear, concise answer..."
+                    required
+                  ></textarea>
+                </div>
+              </div>
+
+              <p id="form-error" class="form-error" role="alert" hidden></p>
+
+              <div class="form-actions">
+                <button
+                  type="submit"
+                  class="btn btn-primary"
+                  aria-label="Save new flashcard to deck"
+                >
+                  Save card to deck
+                </button>
+                <button
+                  type="reset"
+                  class="btn btn-outline"
+                  aria-label="Clear new card form fields"
+                >
+                  Clear fields
+                </button>
+              </div>
+            </form>
+          </details>
+        </section>
+      </main>
+    </div>
+
+    <!-- Complete Editorial Footer -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-columns">
+          <!-- Column 1: About -->
+          <div class="footer-col">
+            <h2 class="footer-brand">COMP 316 Flashcards</h2>
+            <p class="footer-desc">
+              A focused study companion for Web Design Core. Review core concepts, switch card
+              paper styles, and generate new revision cards on demand.
+            </p>
+            <p class="footer-meta" id="footer-deck-stats">15 cards saved locally in this browser</p>
+          </div>
+
+          <!-- Column 2: Quick topic practice links -->
+          <div class="footer-col">
+            <h3 class="footer-heading">Quick Topic Focus</h3>
+            <ul class="footer-links">
+              <li>
+                <button type="button" class="footer-link-btn" data-quick-topic="Semantic HTML & Document Structure">
+                  Semantic HTML &amp; Structure
+                </button>
+              </li>
+              <li>
+                <button type="button" class="footer-link-btn" data-quick-topic="Flexbox & CSS Grid Layouts">
+                  Flexbox &amp; CSS Grid
+                </button>
+              </li>
+              <li>
+                <button type="button" class="footer-link-btn" data-quick-topic="Responsive Design & Media Queries">
+                  Responsive Media Queries
+                </button>
+              </li>
+              <li>
+                <button type="button" class="footer-link-btn" data-quick-topic="Web Accessibility & WCAG Contrast">
+                  Accessibility &amp; WCAG
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Column 3: Shortcuts & deck tools -->
+          <div class="footer-col">
+            <h3 class="footer-heading">Shortcuts &amp; Tools</h3>
+            <ul class="shortcut-list">
+              <li><kbd>Space</kbd> / <kbd>Enter</kbd> Flip active card</li>
+              <li><kbd>&larr;</kbd> <kbd>&rarr;</kbd> Previous / Next card</li>
+              <li><kbd>G</kbd> Got it &middot; <kbd>L</kbd> Still learning</li>
+            </ul>
+            <div class="footer-tools">
+              <button
+                type="button"
+                class="footer-tool-btn"
+                id="export-deck-btn"
+                aria-label="Download flashcards deck as JSON file"
+              >
+                Export JSON
+              </button>
+              <button
+                type="button"
+                class="footer-tool-btn"
+                id="reset-deck-btn"
+                aria-label="Reset progress and restore 15 starter cards"
+              >
+                Reset Starter Deck
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p class="footer-copy">COMP 316 &middot; Web Design Core Revision Deck</p>
+          <p class="footer-note">Built with semantic HTML, CSS 3D transforms &amp; JavaScript</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Main application script -->
+    <script src="./script.js" defer></script>
+  </body>
+</html>

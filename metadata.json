@@ -1,0 +1,6 @@
+{
+  "name": "COMP 316 Flashcards",
+  "description": "A tactile flashcard revision studio for COMP 316 - Web Design Core with customizable physical card designs, colour themes, localStorage persistence, and Gemini-powered card generation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
